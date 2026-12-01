@@ -41,7 +41,7 @@ bibliography: paper.bib
 atomistic systems (surfaces, nanoparticles, fluids, and bulk) at
 controlled temperature, volume, and particle number or chemical potential. It is built on the Atomic Simulation
 Environment (ASE) [@ase2017], so any ASE-compatible calculator can drive the
-sampling: density-functional theory codes, classical force fields, or
+sampling: density-functional theory (DFT) codes, classical force fields, or
 machine-learning interatomic potentials (MLIPs) such as MACE [@mace2022].
 `mcpy` implements canonical and grand canonical ensembles, as well as replica-exchange approaches [@swendsen1986], in 
 modular run loops and runs with or without local relaxation of trial
@@ -63,7 +63,7 @@ surface and nanoparticle phase diagrams.
 Predicting the equilibrium structure and composition of surfaces and nanoparticles under
 reactive atmospheres requires sampling over candidate structures and compositions (i.e. particle number) in the grand
 canonical ensemble at near–first-principles accuracy. MLIPs now deliver
-close-to-DFT accuracy at a small fraction of the cost, making large-scale GCMC
+close-to-DFT accuracy at a small fraction of the cost, making large-scale grand canonical Monte Carlo (GCMC)
 of realistic structures increasingly practical. Yet no open-source package
 combines relaxation-coupled GCMC, replica exchange, an ASE-native MLIP backend,
 and the cell geometries needed for finite nanoparticles in a single, modular workflow.
@@ -160,7 +160,7 @@ To validate the grand canonical sampling independently of any MLIP, we
 reproduced two Lennard-Jones reference systems against LAMMPS [@lammps2022]
 (\autoref{fig:validation}): a purely repulsive Lennard-Jones fluid in reduced units and real
 argon in physical (eV) units.
-Both codes run the same potential, initial state, move mix, and number of trial moves, with four independently seeded runs per chemical potential.
+Both codes ran the same potential, initial state, move mix, and number of trial moves, with four independently seeded runs per chemical potential.
 The average particle number agrees within statistical error across both unit systems, including the sharp gas–liquid condensation of argon.
 The script that produces the figure, `benchmark/lammps_lj_isotherms.py`, and the data behind it, `benchmark/lj_isotherms/lj_isotherms.csv`, are part of the repository.
 Although `mcpy`
@@ -173,7 +173,7 @@ it.
 (a) A purely repulsive Lennard-Jones fluid in reduced units ($T^*=1$).
 (b) Argon in physical units ($T=87.79$ K) across the gas–liquid condensation.
 Top: average particle number $\langle N \rangle$ versus chemical potential $\mu$ for `mcpy` (red) and LAMMPS (blue).
-Bottom: the difference between the two codes, with error bars and a grey band of two combined standard errors over four independent runs per code.\label{fig:validation}](argon_lammps_validation.png)
+Bottom: the difference between the two codes, with error bars and a gray band of two combined standard errors over four independent runs per code.\label{fig:validation}](argon_lammps_validation.png)
 
 # Research impact statement
 
@@ -183,13 +183,14 @@ replica-exchange GCMC workflow was built during doctoral research at the
 Universitat de Barcelona [@farris2025thesis] and underpins a forthcoming manuscript on the oxidation
 thermodynamics of silver nanoparticles, with further application to additional
 catalytic metal/oxide systems. Simulations run with `mcpy` have contributed to
-the group's grand canonical modelling of nanostructured catalysts under reaction
+the group's grand canonical modeling of nanostructured catalysts under reaction
 conditions, presented at recent international conferences on cluster science and
 on machine learning for materials [@telari2026csi; @bruix2026ai4am].
 \autoref{fig:phase} shows
-a representative result from this workflow: the hydrogenation phase diagram of a
+two representative results from this workflow. Panel (a) is the hydrogenation phase diagram of a
 201-atom PdAg nanoparticle, in which `mcpy` recovers the progressive hydrogen
-loading of the particle as the chemical potential increases. By coupling
+loading of the particle as the chemical potential increases.
+Panel (b) follows the oxidation of an alumina-supported Pd$_{55}$ nanoparticle, where the oxygen uptake of each replica levels off during the run. By coupling
 MLIP-driven energetics with grand canonical sampling and *ab initio*
 thermodynamics post-processing, `mcpy` predicts stable surface and nanoparticle
 compositions as a function of temperature and chemical potential, quantities
@@ -213,13 +214,14 @@ single basin-hopping run; hydrogenated
 structures were then sampled by replica-exchange GCMC at hydrogen chemical
 potentials from $\Delta\mu_\mathrm{H} = -1$ to $-0.35$ eV with six temperatures
 per chemical-potential value, using H insertion, H deletion, and Pd-Ag swap moves.
+The phase diagram evaluates the free energy of every sampled structure over the full $\Delta\mu_\mathrm{H}$ axis, so it extends beyond the sampled window.
 (b) Evolution of the number of inserted oxygen atoms during a replica-exchange GCMC simulation of a Pd$_{55}$ fcc nanoparticle supported on an Al$_2$O$_3$ surface. The run consisted of 12 replicas with different temperatures at a fixed $\Delta\mu_\mathrm{O} = -0.5$ eV. The structural insets show representative configurations sampled along the trajectories of the different replicas. \label{fig:phase}](image.pdf)
 
 # Acknowledgements
 
-This work was supported by the Spanish/FEDER Ministerio de Ciencia, Innovación y Universidades [Grant Nos.
+This work was supported by the Spanish/FEDER Ministerio de Ciencia, Innovación y Universidades (MICIU) [Grant Nos.
 PID2021-128217NB-I00, MDM-2017-0767, CEX2021-001202-M, PID2022-140120OA-I00, and RYC2021-032281-I
-(for A.B.)] as well as by the Generalitat de Catalunya [Grant No. 2021SGR00286]. R. F. thanks the Spanish MICIU
+(for A. B.)] as well as by the Generalitat de Catalunya [Grant No. 2021SGR00286]. R. F. thanks the Spanish MICIU
 for an FPI PhD grant (MDM-2017-0767-20-2). R. F. further acknowledges his current research group for supporting the continuation and development of this work.
 
 # AI usage disclosure
