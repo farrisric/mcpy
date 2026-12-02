@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this software, please cite the JOSS paper below."
 title: "mcpy: Canonical & Grand Canonical Monte Carlo for atomistic systems with machine-learning potentials"
 authors:
   - family-names: "Farris"
@@ -23,3 +23,27 @@ version: "1.5.1"
 doi: "10.5281/zenodo.20396720"
 url: "https://github.com/farrisric/mcpy"
 license: "MIT"
+preferred-citation:
+  type: article
+  title: "mcpy: Canonical & Grand Canonical Monte Carlo for atomistic systems with machine-learning potentials"
+  authors:
+    - family-names: "Farris"
+      given-names: "Riccardo"
+      orcid: "https://orcid.org/0000-0002-8157-6786"
+    - family-names: "Telari"
+      given-names: "Emanuele"
+      orcid: "https://orcid.org/0009-0009-3296-959X"
+    - family-names: "Neyman"
+      given-names: "Konstantin M."
+      orcid: "https://orcid.org/0000-0002-5242-5567"
+    - family-names: "Bruix"
+      given-names: "Albert"
+      orcid: "https://orcid.org/0000-0003-2585-5542"
+  journal: "Journal of Open Source Software"
+  year: 2026
+  month: 12
+  volume: 11
+  issue: 128
+  start: 11110
+  doi: "10.21105/joss.11110"
+  url: "https://doi.org/10.21105/joss.11110"

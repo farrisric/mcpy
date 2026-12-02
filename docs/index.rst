@@ -39,9 +39,22 @@ Highlights
 Citing mcpy
 -----------
 
-If you use `mcpy` in a publication, please cite it with the metadata in
-`CITATION.cff <https://github.com/farrisric/mcpy/blob/main/CITATION.cff>`_,
+If you use `mcpy` in a publication, please cite the
+`JOSS paper <https://doi.org/10.21105/joss.11110>`_,
 and cite the methods it implements (see :doc:`bibliography`).
+
+.. code-block:: bibtex
+
+   @article{Farris2026mcpy,
+     author  = {Farris, Riccardo and Telari, Emanuele and Neyman, Konstantin M. and Bruix, Albert},
+     title   = {mcpy: Canonical \& Grand Canonical Monte Carlo for atomistic systems with machine-learning potentials},
+     journal = {Journal of Open Source Software},
+     year    = {2026},
+     volume  = {11},
+     number  = {128},
+     pages   = {11110},
+     doi     = {10.21105/joss.11110},
+   }
 
 
 .. toctree::

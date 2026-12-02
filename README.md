@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-[![status](https://joss.theoj.org/papers/b3fcd2a6358f1c92d719c2295a45dc1e/status.svg)](https://joss.theoj.org/papers/b3fcd2a6358f1c92d719c2295a45dc1e)
+[![DOI](https://joss.theoj.org/papers/10.21105/joss.11110/status.svg)](https://doi.org/10.21105/joss.11110)
 [![Tests](https://github.com/farrisric/mcpy/actions/workflows/tests.yml/badge.svg)](https://github.com/farrisric/mcpy/actions/workflows/tests.yml)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/mit)
 [![GitHub issues](https://img.shields.io/github/issues/farrisric/mcpy.svg)](https://GitHub.com/farrisric/mcpy/issues)
@@ -126,7 +126,24 @@ The [tutorial](https://mc-py.readthedocs.io/en/latest/getting_started.html) take
 
 ## Citing mcpy
 
-If you use mcpy in published work, please cite it with the metadata in [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button for it).
+If you use mcpy in published work, please cite the [JOSS paper](https://doi.org/10.21105/joss.11110):
+
+> Farris, R., Telari, E., Neyman, K. M., & Bruix, A. (2026). mcpy: Canonical & Grand Canonical Monte Carlo for atomistic systems with machine-learning potentials. *Journal of Open Source Software*, 11(128), 11110. https://doi.org/10.21105/joss.11110
+
+```bibtex
+@article{Farris2026mcpy,
+  author  = {Farris, Riccardo and Telari, Emanuele and Neyman, Konstantin M. and Bruix, Albert},
+  title   = {mcpy: Canonical \& Grand Canonical Monte Carlo for atomistic systems with machine-learning potentials},
+  journal = {Journal of Open Source Software},
+  year    = {2026},
+  volume  = {11},
+  number  = {128},
+  pages   = {11110},
+  doi     = {10.21105/joss.11110},
+}
+```
+
+GitHub also shows a "Cite this repository" button, which reads [`CITATION.cff`](CITATION.cff).
 
 ## Contributing
 
