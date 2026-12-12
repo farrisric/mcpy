@@ -1,13 +1,14 @@
 from .base_calculator import BaseCalculator
 
-# The backend calculators import lazily (PEP 562): mace-torch and nvalchemi
-# pull in torch, which costs seconds and, in a misconfigured env, kills the
+# The backend calculators import lazily (PEP 562): mace-torch, nvalchemi and
+# turbomace pull in torch, which costs seconds and, in a misconfigured env, kills the
 # process with SIGBUS. Accessing one without its backend raises the real
-# ImportError (install with: pip install -e .[mace] or .[alchemi]).
+# ImportError (install with: pip install -e .[mace], .[alchemi] or .[turbomace]).
 _LAZY = {
     'MACE_F_Calculator': 'mace_f_calculator',
     'AlchemiCalculator': 'alchemi',
     'AlchemiFCalculator': 'alchemi',
+    'TurboMACEFCalculator': 'turbomace_f_calculator',
 }
 
 __all__ = ['BaseCalculator', *_LAZY]

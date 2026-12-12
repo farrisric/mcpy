@@ -48,6 +48,13 @@ mace = [
 alchemi = [
     "nvalchemi-toolkit[mace]>=0.3.0,<0.4",
 ]
+# TurboMACE: a C++/CUDA MACE engine, 5-20x faster force calls than Alchemi.
+# The PyPI wheels are CPU-only; for CUDA build turbomace from source
+# (see docs/installation.rst), then install with:
+#   pip install -e .[turbomace]
+turbomace = [
+    "turbomace[export]>=0.1.0",
+]
 # MPI ReplicaExchange. A conda-installed mpi4py is often preferable, because it
 # links the system MPI library.
 mpi = [
