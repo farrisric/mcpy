@@ -24,7 +24,7 @@ extensions = ['sphinx.ext.autodoc', 'sphinx.ext.napoleon',
 # The optional backends are not installed on the docs builder, and importing a
 # real torch here is both slow and, in a misconfigured env, fatal (SIGBUS).
 # Mocking lets autodoc read the wrappers' signatures and docstrings anyway.
-autodoc_mock_imports = ['torch', 'mace', 'nvalchemi', 'cuequivariance', 'mpi4py']
+autodoc_mock_imports = ['torch', 'mace', 'nvalchemi', 'cuequivariance', 'mpi4py', 'turbomace']
 autodoc_member_order = 'bysource'
 # Parameters are documented in __init__, so render both docstrings.
 autoclass_content = 'both'
@@ -33,11 +33,11 @@ autodoc_typehints = 'description'
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 
 # Every cross-reference must resolve, so -W catches a broken one. Types from
-# ASE, NumPy, torch and the standard library are not documented here and are
+# ASE, NumPy, torch, TurboMACE and the standard library are not documented here and are
 # ignored by name.
 nitpicky = True
 nitpick_ignore_regex = [
-    (r'py:.*', r'(ase|numpy|np|torch|mace|nvalchemi|mpi4py|logging)(\..*)?'),
+    (r'py:.*', r'(ase|numpy|np|torch|mace|nvalchemi|turbomace|mpi4py|logging|os)(\..*)?'),
     (r'py:class', r'(optional|callable|MACEWrapper)'),
 ]
 
