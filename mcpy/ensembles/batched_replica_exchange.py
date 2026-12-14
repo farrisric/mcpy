@@ -22,7 +22,8 @@ and equal seeds couple the replicas; both raise ValueError. See
 ``examples/04_replica_exchange_batched.py``.
 
 The shared ``calculator`` must implement ``get_potential_energies(atoms_list)``
-returning an ndarray of energies. ``AlchemiCalculator`` provides this.
+returning an ndarray of energies. ``AlchemiCalculator``, ``AlchemiFCalculator``
+and ``TurboMACEFCalculator`` provide this.
 """
 
 from __future__ import annotations
@@ -104,7 +105,7 @@ class BatchedReplicaExchange:
         if not hasattr(calculator, 'get_potential_energies'):
             raise TypeError(
                 'calculator must implement get_potential_energies(atoms_list). '
-                'Use AlchemiCalculator or wrap your calculator.'
+                'Use AlchemiFCalculator, TurboMACEFCalculator or wrap your calculator.'
             )
         self.calculator = calculator
 

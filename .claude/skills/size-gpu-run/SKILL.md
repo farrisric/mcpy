@@ -9,6 +9,8 @@ Reference card: RTX 5090, 32 GB, fp32, cuEq on, compile off. Measured on nvalche
 (MH-1 rows on 0.3.0); the project now requires nvalchemi 0.3.x.
 On other hardware or after an nvalchemi upgrade, re-measure a small (atoms x replicas)
 sweep and trust the measured peaks over this card.
+The card is for the Alchemi path. `TurboMACEFCalculator` uses about 3-5x less memory on the same system.
+With `chunk_size=None`, TurboMACE sizes its own batches from the free device memory.
 Maintainers: the sweep script is `benchmark/internal/re_batched_scaling.py`
 (local-only; `benchmark/internal/` is gitignored, not in the public repo).
 
