@@ -34,7 +34,7 @@ Try it in the browser, with no install: [GCMC basics notebook on Colab](https://
 - **Replica exchange** along a temperature or chemical-potential ladder, over MPI or in one process on one GPU with batched energy evaluation.
 - **Relaxed trial energies** (the hybrid GCMC scheme of Senftle et al.): each trial can be relaxed before the acceptance test, which makes GCMC workable on dense metal surfaces.
 - **Canonical Monte Carlo and basin hopping**: permutation, displacement, shake and Brownian moves, and a running file of the lowest-energy configurations.
-- **Optional GPU backend**: MACE evaluation and relaxation (L-BFGS by default, `optimizer=` for FIRE or FIRE2) through NVIDIA's `nvalchemi-toolkit`.
+- **Optional GPU backend**: MACE evaluation and relaxation (L-BFGS by default, `optimizer=` for FIRE or FIRE2) through NVIDIA's `nvalchemi-toolkit` or the TurboMACE C++/CUDA engine.
 - **Phase diagrams**: post-processing of a chemical-potential sweep into surface and nanoparticle phase diagrams.
 
 ## Validation
@@ -68,6 +68,7 @@ Optional extras:
 | --- | --- | --- |
 | `.[mace]` | `mace-torch` | `MACE_F_Calculator`, `examples/03` (CPU or GPU) |
 | `.[alchemi]` | `nvalchemi-toolkit[mace]` | `AlchemiCalculator`, `AlchemiFCalculator`, `examples/04` and `examples/05` (CUDA GPU) |
+| `.[turbomace]` | `turbomace[export]` | `TurboMACEFCalculator` (for a CUDA GPU, build TurboMACE from source first; see the installation docs) |
 | `.[plot]` | `matplotlib` | the phase-diagram utilities |
 | `.[mpi]` | `mpi4py` | `ReplicaExchange` over MPI |
 | `.[test]` | `pytest` | the test suite |

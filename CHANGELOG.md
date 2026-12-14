@@ -4,6 +4,51 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-14
+
+This release changes results. **Seeded replica-exchange runs and Alchemi relaxations made with 1.5.1 or earlier differ from runs made with 1.6.0.** Do not mix them in one analysis.
+
+### Added
+- `TurboMACEFCalculator` relaxes trial structures on the TurboMACE C++/CUDA engine, with batched L-BFGS, FIRE or FIRE2 at a fixed cell.
+  It has the same contract as `AlchemiFCalculator`, so it works with `GrandCanonicalEnsemble` and `BatchedReplicaExchange`.
+  It reads a `.tmace` file that `turbomace-export` writes once from a mace-torch checkpoint.
+  Install it with the new `turbomace` extra; for a CUDA GPU, build TurboMACE from source first.
+  On an RTX 5090 in fp32, a force call is 5-20x faster than Alchemi, a batched relaxation is 5-9x faster, and it uses 3-5x less GPU memory.
+- `BaseEnsemble.restart()` continues a stopped run from its own files.
+  It reads the last complete trajectory frame, cuts off a torn frame and the outfile rows past that step, keeps the running minimum, and reseeds every random stream from its seed and the step.
+  `run(steps)` and `gcmc_steps` count from step 0 of the first run, so the same script finishes the job.
+  Both replica-exchange drivers restart every replica, continue the log and keep the global minimum.
+  A restart is a statistically valid continuation, not a bit-exact one.
+- Trajectory frames carry `step=`.
+- MPI `ReplicaExchange` supports molecular species.
+
+### Changed
+- **Replica-exchange swap schedule.** Swap rounds alternate the even and odd neighbour pairs in place of a random pair choice, and `exchange_interval` defaults to 1, because a swap reuses known energies.
+  On a 14-rung ideal-gas mu ladder over 4000 steps, end-to-end round trips went from 15 to 240.
+  Seeded replica-exchange runs give different results than in 1.5.1.
+- The MPI and batched replica-exchange drivers share one swap rule in `mcpy/ensembles/swap.py`.
+  Each replica reports its beta, mu, de Broglie wavelength, energy and per-species counts, counted the same way as its own acceptance rule.
+- **`AlchemiFCalculator` relaxes with L-BFGS by default** (nvalchemi 0.3.0); `optimizer='fire'` and `'fire2'` stay available.
+  L-BFGS needs about 3x fewer steps than FIRE and lands about 0.1 eV lower on supported nanoparticles, so do not mix FIRE-era and L-BFGS results.
+- The `alchemi` extra requires `nvalchemi-toolkit>=0.3.0,<0.4`.
+
+### Fixed
+- Every MPI rank of `ReplicaExchange` wrote an empty trajectory and minima file; only rank 0 wrote output.
+- SIGTERM (`scancel`, `timeout`, `kill`) skipped the final summary and `global_minimum.xyz`.
+  `run()` now turns SIGTERM into a clean exit when the application has no handler of its own.
+  Replica-exchange runs also rewrite `global_minimum.xyz` atomically at each write interval, so a `kill -9` keeps the last complete file.
+- A displaced or relaxed molecule could leave a `SphericalCell` or `DomeCell` ball, where no move can delete it.
+  A trial that changes the number of molecule centres of mass outside the ball is now rejected.
+- An exception or `KeyboardInterrupt` inside a proposal left the trial configuration in place with the old energy.
+  The single and the batched GCMC loops now restore the snapshot before they re-raise.
+
+### Removed
+- The nvalchemi 0.2.0 workarounds: the extra `FreezeAtomsHook` stage, the manual zeroing of initial MD velocities, and the import of a private e3nn compile helper.
+
+### Documentation
+- The README, the docs and `CITATION.cff` cite the published JOSS paper (DOI 10.21105/joss.11110).
+- The GPU skills describe mh-1 with cuEq on and TurboMACE.
+
 ## [1.5.1] - 2026-11-02
 
 ### Added

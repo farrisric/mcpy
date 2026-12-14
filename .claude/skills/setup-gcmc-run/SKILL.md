@@ -27,7 +27,7 @@ Copy the nearest example and edit it; do not write from scratch.
 5. Seed EVERYTHING: each cell, each move, the `MoveSelector`, and the ensemble
    (`random_seed=`). One `None` makes the run unrepeatable.
 6. Calculator: ASE/EMT for toy runs only (EMT has no oxygen chemistry);
-   production uses MACE or Alchemi wrappers - launch per the `run-gpu` skill.
+   production uses the MACE, Alchemi or TurboMACE wrappers - launch per the `run-gpu` skill.
 7. Acceptance convention is handled by the moves; do not pass your own N.
    Background: `docs/gcmc_acceptance_convention.rst`, `docs/adr/0001`, `docs/adr/0002`
    (trial energy is the relaxed energy).

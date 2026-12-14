@@ -1,6 +1,6 @@
 ---
 name: run-gpu
-description: Launch any mcpy run that imports torch, mace or nvalchemi (MACE or Alchemi calculators, GPU GCMC, batched replica exchange). Use before running such a script or sizing a system for the GPU.
+description: Launch any mcpy run that imports torch, mace, nvalchemi or turbomace (MACE, Alchemi or TurboMACE calculators, GPU GCMC, batched replica exchange). Use before running such a script or sizing a system for the GPU.
 ---
 
 # Run mcpy on the GPU
@@ -9,6 +9,8 @@ description: Launch any mcpy run that imports torch, mace or nvalchemi (MACE or 
 
 1. Run the script with the conda env that has torch, mace and nvalchemi.
    On the reference workstation it is `alchemi`: `conda run -n alchemi python <script>`.
+   For `TurboMACEFCalculator`, use the `turbomace` env (a CUDA source build): `conda run -n turbomace python <script>`.
+   It loads a `.tmace` file. Export it once with `turbomace-export <checkpoint> -o model.tmace` (add `--head NAME` for a multihead model).
    The `base` env torch crashes on import (SIGBUS); keep `base` for torch-free work (pytest, flake8, ASE-only builds, plotting).
 2. Launch every run longer than a few steps with the allocator setting:
    `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`.
@@ -23,6 +25,9 @@ description: Launch any mcpy run that imports torch, mace or nvalchemi (MACE or 
 Done when: the run starts in the torch env, with the env var set, and the atom count is inside the ceiling.
 
 ## Model gotchas
+
+These notes are for the Alchemi path only.
+TurboMACE has no cuEq, compile or `max_neighbors` switches.
 
 - `compile_model=False` for GCMC and replica exchange: the atom count changes every move, so torch.compile recompiles each new size and never pays back.
 - mh-1 checkpoint: keep cuEq on (`enable_cueq=True`); it is ~3x faster and ~3x lighter than e3nn.

@@ -23,7 +23,7 @@ def derive_mu_gas(calculator, species: str = 'O2', box: float = 20.0) -> float:
     chemical potential, so a ``ValueError`` is raised instead.
 
     The molecule is placed in a ``box`` A cubic cell; a relaxing calculator
-    (BaseCalculator, AlchemiFCalculator, ...) also relaxes its geometry.
+    (BaseCalculator, AlchemiFCalculator, TurboMACEFCalculator, ...) also relaxes its geometry.
     """
     mol = molecule(species)
     if len(set(mol.get_chemical_symbols())) > 1:

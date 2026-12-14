@@ -31,7 +31,7 @@ Highlights
   perturbations per trial for basin-hopping sampling.
 - **MLIP-ready** - dedicated MACE wrappers, plus any ASE-compatible potential
   (NequIP, ACE, classical force fields) through the generic calculator adapter,
-  and an optional GPU-native NVIDIA Alchemi backend for large systems.
+  and optional GPU-native NVIDIA Alchemi and TurboMACE backends for large systems.
 - **Phase-diagram utilities** for post-processing GCMC ensembles into
   surface and nanoparticle phase diagrams.
 
