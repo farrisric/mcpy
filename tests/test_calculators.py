@@ -32,7 +32,7 @@ def test_calculators_import_does_not_load_torch():
         'import sys, mcpy.calculators as c\n'
         "assert 'torch' not in sys.modules, 'torch was imported'\n"
         "names = {'BaseCalculator', 'MACE_F_Calculator', 'AlchemiCalculator',\n"
-        "         'AlchemiFCalculator'}\n"
+        "         'AlchemiFCalculator', 'TurboMACEFCalculator'}\n"
         'assert set(c.__all__) == names, c.__all__\n'
         'assert names <= set(dir(c)), dir(c)\n'
     )

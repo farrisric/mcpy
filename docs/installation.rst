@@ -7,7 +7,7 @@ Requirements
 - Python >= 3.11
 - ASE >= 3.23, NumPy and SciPy (installed with mcpy)
 - Optional: matplotlib for the phase-diagram utilities (``.[plot]``)
-- Optional: an MLIP backend, MACE (``.[mace]``) or NVIDIA Alchemi (``.[alchemi]``)
+- Optional: an MLIP backend, MACE (``.[mace]``), NVIDIA Alchemi (``.[alchemi]``) or TurboMACE (``.[turbomace]``)
 - Optional: ``mpi4py`` for MPI replica exchange (``.[mpi]`` or conda)
 
 From source
@@ -89,6 +89,35 @@ Start long runs with expandable segments to keep it near the real peak:
 .. code-block:: bash
 
    PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python examples/04_replica_exchange_batched.py
+
+TurboMACE backend (optional)
+----------------------------
+
+``TurboMACEFCalculator`` relaxes each trial on the `TurboMACE <https://github.com/SMTG-Bham/TurboMACE>`_ engine.
+It has the same interface as ``AlchemiFCalculator``, including batched replica exchange, and it is several times faster.
+The PyPI wheels run on the CPU only.
+For an NVIDIA GPU, build TurboMACE from source with a CUDA 12 or 13 toolkit and OpenBLAS, then install the extra:
+
+.. code-block:: bash
+
+   git clone https://github.com/SMTG-Bham/TurboMACE.git
+   cd TurboMACE
+   TURBOMACE_CUDA=ON pip install ".[export]"
+   cd /path/to/mcpy
+   pip install -e .[turbomace]
+
+Set ``-Ccmake.define.CMAKE_CUDA_ARCHITECTURES=<sm>`` on the ``pip install`` when the build machine has no GPU, for example ``120`` for an RTX 5090.
+Export a mace-torch checkpoint once, then load the ``.tmace`` file:
+
+.. code-block:: bash
+
+   turbomace-export mace.model -o model.tmace
+
+.. code-block:: python
+
+   from mcpy.calculators import TurboMACEFCalculator
+
+   calc = TurboMACEFCalculator('model.tmace', steps=300, fmax=0.05, device='cuda')
 
 MPI for replica exchange
 ------------------------

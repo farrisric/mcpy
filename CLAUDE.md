@@ -5,7 +5,7 @@
 ## Commands
 
 ```bash
-# Install (editable); extras: mace, alchemi, mpi, plot, test
+# Install (editable); extras: mace, alchemi, turbomace, mpi, plot, test
 pip install -e .
 pip install -e '.[mace]'
 
@@ -22,7 +22,7 @@ python examples/00_hello_gcmc.py
 
 Unit tests do not prove the physics.
 Verify a simulation change by running the nearest example and reading `outfile.out` and `trajectory.xyz`; the `verify-gcmc` skill has the full procedure.
-GPU runs (examples 03-05, MACE and Alchemi calculators) need the `run-gpu` skill first.
+GPU runs (examples 03-05, MACE, Alchemi and TurboMACE calculators) need the `run-gpu` skill first.
 
 ## Contracts the code does not make obvious
 
